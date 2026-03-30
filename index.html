@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hanging Bulb Login</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #0a0a0c; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            --on: 0; 
+        }
+
+        .fixture {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 50;
+        }
+
+        .wire {
+            width: 4px;
+            height: 120px;
+            background-color: #1a1a1a;
+        }
+
+        .socket {
+            width: 30px;
+            height: 40px;
+            background: linear-gradient(to right, #333, #555, #333);
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .bulb {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            margin-top: -10px;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+
+        .filament {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #ffaa00;
+            opacity: var(--on);
+            filter: blur(8px);
+            transition: opacity 0.1s ease;
+        }
+
+        body[data-on="true"] .bulb {
+            background: rgba(255, 250, 220, 0.9);
+            border: 2px solid #fff;
+            box-shadow: 0 0 50px rgba(255, 230, 150, 0.8), 
+                        0 0 150px rgba(255, 230, 150, 0.6),
+                        0 0 300px rgba(255, 230, 150, 0.4);
+        }
+
+        .pull-string-wrapper {
+            position: absolute;
+            top: 150px;
+            right: -20px;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .pull-string {
+            width: 2px;
+            height: 80px;
+            background-color: #444;
+            transition: transform 0.1s;
+            position: relative;
+        }
+
+        .pull-string::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: -4px;
+            width: 10px;
+            height: 10px;
+            background-color: #888;
+            border-radius: 50%;
+        }
+
+        .pull-string-wrapper:active .pull-string {
+            transform: translateY(15px); 
+        }
+
+        .form-container {
+            margin-top: 280px; 
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 0 20px; /* Adds padding on mobile */
+        }
+
+        .loginForm {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            /* Updated for mobile responsiveness */
+            width: 100%;
+            max-width: 350px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            pointer-events: none; 
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        body[data-on="true"] .loginForm {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .loginForm h2 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        .loginForm input {
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            background: #f9f9f9;
+            outline: none;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .loginForm input:focus {
+            border-color: #d4a373;
+        }
+
+        .loginForm button {
+            padding: 15px;
+            border-radius: 8px;
+            border: none;
+            background-color: #333;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.1s;
+            margin-top: 10px;
+        }
+
+        .loginForm button:hover {
+            background-color: #d4a373;
+        }
+        
+        .loginForm button:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body data-on="false">
+
+    <div class="fixture">
+        <div class="wire"></div>
+        <div class="socket"></div>
+        <div class="bulb">
+            <div class="filament"></div>
+        </div>
+        <div class="pull-string-wrapper" onclick="toggleLight()">
+            <div class="pull-string"></div>
+        </div>
+    </div>
+
+    <div class="form-container">
+        <div class="loginForm">
+            <h2>Welcome</h2>
+            <input type="text" id="usernameInput" placeholder="Username (type: admin)">
+            <input type="password" id="passwordInput" placeholder="Password (type: 1234)">
+            <button onclick="attemptLogin()">Login</button>
+        </div>
+    </div>
+
+    <script>
+        let isOn = false;
+        const body = document.body;
+
+        // 1. The Light Switch Logic
+        function toggleLight() {
+            isOn = !isOn; 
+            body.setAttribute("data-on", isOn);
+            body.style.setProperty("--on", isOn ? 1 : 0);
+
+            if (isOn) {
+                gsap.to(body, { backgroundColor: "#f4ede4", duration: 0.5 });
+            } else {
+                gsap.to(body, { backgroundColor: "#0a0a0c", duration: 0.5 });
+            }
+        }
+
+        // 2. The Dummy Login Logic
+        function attemptLogin() {
+            // Grab the text the user typed into the boxes
+            const user = document.getElementById('usernameInput').value;
+            const pass = document.getElementById('passwordInput').value;
+
+            // Check if it matches our dummy credentials
+            if (user === "admin" && pass === "1234") {
+                // Success! Redirect them to the flowers page
+                window.location.href = "flowers.html";
+            } else {
+                // Fail! Show a popup error
+                alert("Incorrect! Please use Username: admin and Password: 1234");
+            }
+        }
+    </script>
+</body>
+</html>

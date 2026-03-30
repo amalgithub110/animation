@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation Portfolio</title>
+    <style>
+        /* Base Reset and Typography */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #0d1117; /* Deep space dark */
+            color: #e6edf3;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #7bc043, #ff007f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: #8b949e;
+            font-size: 1.1rem;
+        }
+
+        /* The Grid Container */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        /* The Project Cards */
+        .card {
+            background: rgba(22, 27, 34, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 30px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        /* Hover Effects */
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Add a subtle glowing line at the top of the cards on hover */
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #fff, transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        /* Card Content Styling */
+        .icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #8b949e;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+
+        /* Small badge to show the tech used */
+        .tech-badge {
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #a5d6ff;
+            border: 1px solid rgba(165, 214, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Interactive Web Experiments</h1>
+        <p>A collection of front-end animations hosted on Flask</p>
+    </header>
+
+    <div class="project-grid">
+        
+        <a href="flowers.html" class="card">
+            <div class="icon">🌸</div>
+            <h2>Procedural Flowers</h2>
+            <p>Click anywhere to grow vibrant, procedurally generated flowers with curved stems and gradient petals using HTML5 Canvas.</p>
+            <div class="tech-badge">Canvas / Math / JS</div>
+        </a>
+
+        <a href="spider.html" class="card">
+            <div class="icon">🕷️</div>
+            <h2>Electric Spider</h2>
+            <p>An interactive cursor effect that calculates linear interpolation and mathematical noise to create erratic, lightning-like tentacles.</p>
+            <div class="tech-badge">Lerp / Noise / Canvas</div>
+        </a>
+
+        <a href="lamp.html" class="card">
+            <div class="icon">💡</div>
+            <h2>Login Lamp</h2>
+            <p>A pure CSS lamp featuring an interactive pull-string that toggles a light beam, triggering a smooth GSAP background transition and revealing a hidden form.</p>
+            <div class="tech-badge">CSS / GSAP / DOM</div>
+        </a>
+
+    </div>
+
+</body>
+</html>
